@@ -75,7 +75,16 @@
           ${dumbTermWrappers}
 
           if [[ -t 0 && -t 1 ]]; then
-            fastfetch
+            # No logo inside Herdr (its panes ignore fastfetch's no-wrap and
+            # reflow on resize) or in narrow terminals, where long module
+            # lines would wrap through the ASCII art.
+            read -r _ ff_cols < <(stty size 2>/dev/null)
+            if [[ -n ''${HC_TERMINAL_SOCKET-} ]] || (( ''${ff_cols:-0} < 100 )); then
+              fastfetch --logo none
+            else
+              fastfetch
+            fi
+            unset ff_cols
             echo
           fi
         ''

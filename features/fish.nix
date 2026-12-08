@@ -33,7 +33,12 @@
             end
         end
 
-        fastfetch
+        # No logo inside Herdr or in narrow terminals (see bash.nix)
+        if set -q HC_TERMINAL_SOCKET; or test $COLUMNS -lt 100
+            fastfetch --logo none
+        else
+            fastfetch
+        end
         echo
       '';
     };
