@@ -1,10 +1,17 @@
 // Monitor and Display Output Configuration
 // https://github.io
 
+// BenQ positioned to the left of DP-1
+output "HDMI-A-1" {
+    mode "1920x1080@100.000"
+    position x=0 y=360
+}
+
 // Desktop monitor is DP-1 but we will match exactly from this command:
 // niri msg outputs
-output "HKC OVERSEAS LIMITED GA01 0000000000001" {
+output "DP-1" {
     mode "2560x1440@164.999"
+    position x=1920 y=0
 //    variable-refresh-rate
 }
 
