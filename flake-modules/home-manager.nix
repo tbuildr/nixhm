@@ -13,6 +13,7 @@
       config.flake.homeModules.bash
       config.flake.homeModules.btop
       config.flake.homeModules.cli-tools
+      config.flake.homeModules.dbeaver
       config.flake.homeModules.devenv-setup
       config.flake.homeModules.editor
       config.flake.homeModules.fastfetch
