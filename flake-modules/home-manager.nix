@@ -20,6 +20,7 @@
       config.flake.homeModules.fish
       config.flake.homeModules.fonts
       config.flake.homeModules.herdr-dips
+      config.flake.homeModules.host
       config.flake.homeModules.host-tools
       config.flake.homeModules.kitty
       config.flake.homeModules.lazygit
