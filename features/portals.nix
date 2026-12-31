@@ -6,7 +6,7 @@
       org.freedesktop.impl.portal.Access=gtk;
       org.freedesktop.impl.portal.Notification=gtk;
       org.freedesktop.impl.portal.Secret=oo7-portal;
-      org.freedesktop.impl.portal.FileChooser=gtk;
+      org.freedesktop.impl.portal.FileChooser=luciole;gtk;
     '';
   };
 }
