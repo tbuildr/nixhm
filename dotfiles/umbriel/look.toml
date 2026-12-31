@@ -1,0 +1,77 @@
+# Colours, blur, glow and animations
+
+# Matrix green. noctalia.toml replaces these if it exists.
+[colors]
+accent_primary = "#00FF41FF"
+insert_hint = "#00FF4140"
+shadow = "#000000B0"
+
+[colors.border]
+focused = "#00FF41FF"
+unfocused = "#1F2A22FF"
+
+[colors.overview]
+badge = "#00FF41FF"
+
+[appearance]
+prefer_no_csd = true
+border_width = 2
+corner_radius = 10
+
+[appearance.blur]
+passes = 3
+radius = 4
+noise = 0.02
+brightness = 0.8
+contrast = 1.0
+saturation = 1.2
+
+[appearance.shadow]
+softness = 24
+offset_x = 0
+offset_y = 6
+
+# A still glow around the focused window. It isn't animated, so it doesn't keep
+# the screen redrawing while nothing moves.
+[effects]
+border = "neon"
+
+[effects.preset.neon]
+kind = "border"
+shader = "effects/neon.glsl"
+palette = true
+padding = 20
+animated = false
+
+# spring:<damping>,<stiffness>. Damping below 1 overshoots a little, and a higher
+# stiffness is faster.
+[animation.windows_in]
+style = "popin"
+scale = 0.7
+curve = "spring:0.75,700"
+
+[animation.windows_out]
+style = "popin"
+scale = 0.8
+curve = "spring:1,1200"
+
+[animation.windows_move]
+curve = "spring:0.85,650"
+
+[animation.windows_resize]
+curve = "spring:1,800"
+
+[animation.workspaces]
+style = "slide"
+curve = "spring:0.9,600"
+
+[animation.overview]
+curve = "spring:0.9,650"
+workspace_curve = "spring:0.9,800"
+
+[animation.dim_unfocused]
+dim = 0.15
+
+# Windows wobble while dragged
+[animation.windows_drag]
+physics = true

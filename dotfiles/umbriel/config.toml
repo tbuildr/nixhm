@@ -1,0 +1,43 @@
+# Umbriel, for sentinel. Home Manager puts this folder in ~/.config/umbriel.
+# https://docs.noctalia.dev/umbriel/
+
+[include]
+files = ["look.toml", "keybinds.toml", "rules.toml"]
+
+# Written by Noctalia if its Umbriel template is on: colours from the wallpaper.
+[include.optional]
+files = ["noctalia.toml"]
+
+[general]
+autostart = ["noctalia"]
+show_cheatsheet = false
+
+[output.eDP-1]
+mode = "1920x1080@144"
+vrr = "fullscreen"
+
+[input.keyboard]
+layout = "gb"
+numlock_toggle = true
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+
+[input.focus]
+follows_mouse = "sloppy"
+
+# Push the pointer into the top left corner for the overview, as in niri.
+[hot_corners.top_left]
+enabled = true
+delay_ms = 0
+action = "overview-toggle"
+
+# Workspaces start as scrolling. Mod+G switches one to dwindle and back.
+[layout]
+mode = "scrolling"
+gap = 10
+extent_presets = [0.333, 0.5, 0.667]
+
+[layout.scrolling]
+default_extent_fraction = 0.5

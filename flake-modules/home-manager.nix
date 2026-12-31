@@ -32,6 +32,7 @@
       config.flake.homeModules.ssh
       config.flake.homeModules.swappy
       config.flake.homeModules.theming
+      config.flake.homeModules.umbriel
       config.flake.homeModules.yazi
     ];
   };

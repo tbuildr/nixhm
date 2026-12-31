@@ -1,0 +1,48 @@
+# Blur behind anything see-through. Opaque windows aren't affected.
+[[window_rule]]
+blur = true
+
+[[window_rule]]
+match.app_id = "^kitty$"
+opacity = 0.85
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+# Noctalia's bar, panels, dock and notifications. The blur shows only if
+# Transparency is Soft or Glass in Noctalia's panel settings.
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+# These open over windows, so blur the windows and not only the wallpaper.
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+# Fuzzel
+[[layer_rule]]
+match.namespace = "^launcher$"
+blur = true
+blur_optimized = false
+dim_behind = 0.25
