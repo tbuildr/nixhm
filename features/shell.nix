@@ -1,6 +1,11 @@
 # features/shell.nix — settings shared by every shell
 {...}: {
-  flake.homeModules.shell = {lib, ...}: {
+  flake.homeModules.shell = {
+    config,
+    lib,
+    pkgs,
+    ...
+  }: {
     options.nixhm.shell = {
       abbreviations = lib.mkOption {
         type = lib.types.attrsOf lib.types.str;
@@ -35,8 +40,16 @@
         ldoc = "lazydocker";
         nc = "ncat";
         y = "yazi";
-        bls = "/bin/ls";
-        bvi = "/bin/vi";
+        # The plain versions, without eza or the Neovim setup. NixOS has no
+        # /bin/ls or /bin/vi.
+        bls =
+          if config.nixhm.isNixOS
+          then "/run/current-system/sw/bin/ls"
+          else "/bin/ls";
+        bvi =
+          if config.nixhm.isNixOS
+          then "${pkgs.vim}/bin/vi"
+          else "/bin/vi";
         bat = "bat --paging=never";
         fastfetch = "command fastfetch";
         neofetch = "command fastfetch";
